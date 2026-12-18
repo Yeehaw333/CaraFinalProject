@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Creator | My Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: rgb(128, 80, 69);
+            color: #28233a;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .site-header {
+            padding: 1.25rem 1rem 1rem;
+            background: darkslateblue;
+            color: white;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+        }
+
+        .site-header nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem 1.5rem;
+        }
+
+        .site-header a {
+            color: white;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .site-header a:hover,
+        .site-header a:focus-visible {
+            text-decoration: underline;
+        }
+
+        .creator {
+            width: min(100% - 2rem, 960px);
+            margin: 2rem auto;
+            padding: clamp(1rem, 4vw, 2.5rem);
+            border-radius: 1rem;
+            background: #fff8eb;
+            box-shadow: 0 0.75rem 2rem rgb(35 20 24 / 25%);
+        }
+
+        .creator h2 {
+            margin: 0;
+            color: darkslateblue;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+            text-align: center;
+        }
+
+        .instructions {
+            margin: 0.75rem auto 1.75rem;
+            max-width: 42rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .creator-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr);
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .character-stage {
+            padding: 1rem;
+            border: 2px solid #e6d9c6;
+            border-radius: 0.75rem;
+            background: #fff;
+            text-align: center;
+        }
+
+        #character {
+            display: block;
+            width: min(100%, 340px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        #outfit-description {
+            min-height: 1.5em;
+            margin: 0.5rem 0 0;
+            color: #534b63;
+            font-size: 0.95rem;
+        }
+
+        .part-controls {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .part-control {
+            padding: 1rem;
+            border: 2px solid #e6d9c6;
+            border-radius: 0.75rem;
+            background: #fff;
+        }
+
+        .part-control h3 {
+            margin: 0;
+            color: darkslateblue;
+            font-size: 1.25rem;
+        }
+
+        .part-name {
+            min-height: 1.5em;
+            margin: 0.4rem 0 0.8rem;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .button-row button {
+            flex: 1;
+            min-height: 2.75rem;
+            border: 0;
+            border-radius: 0.4rem;
+            background: darkslateblue;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .button-row button:hover {
+            background: #514895;
+        }
+
+        .button-row button:focus-visible,
+        .site-header a:focus-visible {
+            outline: 3px solid #e6a756;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .creator-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .character-stage {
+                max-width: 420px;
+                width: 100%;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1>My Portfolio</h1>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Resume</a>
+            <a href="fromscratch.html">See My Work!</a>
+            <a href="ai.html" aria-current="page">AI Collaboration</a>
+        </nav>
+    </header>
+
+    <main class="creator">
+        <h2>Mix &amp; Match Character Creator</h2>
+        <p class="instructions">Choose a head, torso, and legs. With six head styles and five styles each for torsos and legs, you can make 150 different combinations.</p>
+
+        <div class="creator-layout">
+            <section class="character-stage" aria-label="Character preview">
+                <svg id="character" viewBox="0 0 300 500" role="img" aria-label="Character preview">
+                    <g id="legs-slot"></g>
+                    <g id="torso-slot"></g>
+                    <g id="head-slot"></g>
+                </svg>
+                <p id="outfit-description" aria-live="polite"></p>
+            </section>
+
+            <section class="part-controls" aria-label="Character part controls">
+                <div class="part-control" data-part="head">
+                    <h3>Head</h3>
+                    <p id="head-name" class="part-name"></p>
+                    <div class="button-row">
+                        <button type="button" data-direction="-1" aria-label="Previous head">Previous</button>
+                        <button type="button" data-direction="1" aria-label="Next head">Next</button>
+                    </div>
+                </div>
+                <div class="part-control" data-part="torso">
+                    <h3>Torso</h3>
+                    <p id="torso-name" class="part-name"></p>
+                    <div class="button-row">
+                        <button type="button" data-direction="-1" aria-label="Previous torso">Previous</button>
+                        <button type="button" data-direction="1" aria-label="Next torso">Next</button>
+                    </div>
+                </div>
+                <div class="part-control" data-part="legs">
+                    <h3>Legs</h3>
+                    <p id="legs-name" class="part-name"></p>
+                    <div class="button-row">
+                        <button type="button" data-direction="-1" aria-label="Previous legs">Previous</button>
+                        <button type="button" data-direction="1" aria-label="Next legs">Next</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        const heads = [
+            { name: "Curly Hair", skin: "#f1c49d", hair: "#493126", style: "curls" },
+            { name: "Side Part", skin: "#d99b72", hair: "#24242c", style: "side-part" },
+            { name: "Ponytail", skin: "#f3d0b1", hair: "#9b4937", style: "ponytail" },
+            { name: "Beanie", skin: "#9b6148", hair: "#376c71", style: "beanie" },
+            { name: "Spiky Hair", skin: "#e8b88b", hair: "#70442f", style: "spikes" },
+            { name: "Long Hair", skin: "#e8c19e", hair: "#493c58", style: "long-hair" }
+        ];
+
+        const torsos = [
+            { name: "Coral Tee", color: "#e97862", style: "badge" },
+            { name: "Striped Tee", color: "#438c9b", style: "stripes" },
+            { name: "Blue Jacket", color: "#5066a8", style: "jacket" },
+            { name: "Purple Hoodie", color: "#8a5c9e", style: "hoodie" },
+            { name: "Green Sweater", color: "#57845c", style: "sweater" }
+        ];
+
+        const legs = [
+            { name: "Denim Jeans", color: "#486fa0", style: "jeans" },
+            { name: "Rust Shorts", color: "#b65f43", style: "shorts" },
+            { name: "A-Line Skirt", color: "#d77c9a", style: "skirt" },
+            { name: "Striped Trousers", color: "#5c518d", style: "stripes" },
+            { name: "Golden Trousers", color: "#c99235", style: "wide" }
+        ];
+
+        const selections = { head: 0, torso: 0, legs: 0 };
+
+        function renderHead(head) {
+            const backHair = head.style === "long-hair" ? `
+                <path d="M108 84 Q102 54 125 43 Q151 30 176 43 Q199 55 192 88 L199 143 Q193 154 182 148 L179 94 Q174 69 151 65 Q128 68 121 94 L118 148 Q107 154 101 143 Z"
+                      fill="${head.hair}" stroke="#34251f" stroke-width="3"/>` : "";
+            const styles = {
+                curls: `
+                    <path d="M108 87 Q101 54 124 48 Q140 30 157 45 Q184 37 194 65 Q202 77 192 94 L182 75 Q164 67 147 61 Q132 76 112 78 Z" fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <circle cx="116" cy="61" r="13" fill="${head.hair}"/><circle cx="137" cy="48" r="13" fill="${head.hair}"/>
+                    <circle cx="160" cy="48" r="14" fill="${head.hair}"/><circle cx="181" cy="59" r="13" fill="${head.hair}"/>`,
+                "side-part": `
+                    <path d="M108 91 Q101 49 137 43 Q178 34 194 67 L190 83 Q164 62 137 65 Q122 66 111 79 Z" fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <path d="M150 47 Q159 55 158 66" fill="none" stroke="#847875" stroke-width="3" stroke-linecap="round"/>`,
+                ponytail: `
+                    <path d="M111 80 Q108 44 148 43 Q181 44 190 73 L184 89 Q173 61 147 62 Q126 63 113 86 Z" fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <path d="M181 74 Q213 83 200 126 Q195 140 187 145 Q194 111 177 98 Z" fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <circle cx="187" cy="80" r="8" fill="#e97862"/>`,
+                beanie: `
+                    <path d="M108 77 Q111 37 151 37 Q190 38 193 78 Z" fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <path d="M107 74 Q150 63 194 75 L193 89 Q151 78 109 89 Z" fill="#e6a756" stroke="#34251f" stroke-width="3"/>
+                    <circle cx="151" cy="37" r="8" fill="#e6a756"/>`,
+                spikes: `
+                    <path d="M108 84 Q103 68 114 60 Q105 48 118 44 Q130 41 135 55 Q136 38 149 39 Q160 40 159 56 Q170 41 182 48 Q191 55 182 67 Q196 67 192 83 Q177 74 164 72 Q148 80 132 73 Q119 81 108 87 Z"
+                          fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <path d="M117 56 Q126 50 132 59 M141 51 Q149 45 157 57 M165 54 Q173 48 181 59"
+                          fill="none" stroke="#9a6849" stroke-width="3" stroke-linecap="round"/>`,
+                "long-hair": `
+                    <path d="M108 82 Q114 49 145 44 Q174 40 191 69 L188 88 Q171 65 151 62 Q132 68 116 88 Z"
+                          fill="${head.hair}" stroke="#34251f" stroke-width="3"/>
+                    <path d="M110 101 Q105 126 111 143 M190 101 Q195 126 189 143"
+                          fill="none" stroke="#8b779c" stroke-width="3" stroke-linecap="round"/>`
+            };
+
+            return `
+                <rect x="132" y="130" width="36" height="43" rx="14" fill="${head.skin}" stroke="#34251f" stroke-width="3"/>
+                ${backHair}
+                <path d="M112 87 Q99 91 108 108 Q114 117 122 109 M188 87 Q201 91 192 108 Q186 117 178 109" fill="${head.skin}" stroke="#34251f" stroke-width="3"/>
+                <ellipse cx="150" cy="91" rx="41" ry="49" fill="${head.skin}" stroke="#34251f" stroke-width="3"/>
+                ${styles[head.style]}
+                <path d="M134 93 Q139 88 144 93 M157 93 Q162 88 167 93" fill="none" stroke="#34251f" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="139" cy="100" r="3" fill="#34251f"/><circle cx="162" cy="100" r="3" fill="#34251f"/>
+                <path d="M150 101 L147 113 Q150 116 154 113 M140 124 Q150 132 161 123" fill="none" stroke="#8f4e4b" stroke-width="3" stroke-linecap="round"/>`;
+        }
+
+        function renderTorso(torso, skin) {
+            const shape = `<path d="M120 159 Q150 145 180 159 L215 177 L197 215 L188 207 L188 322 L112 322 L112 207 L103 215 L85 177 Z"`;
+            const details = {
+                badge: `
+                    <circle cx="169" cy="188" r="12" fill="#ffe2a8"/>
+                    <path d="M169 196 L163 188 Q158 180 166 179 Q170 179 171 184 Q175 178 181 182 Q186 188 169 196 Z" fill="#d55c56"/>`,
+                stripes: `
+                    <path d="M91 185 L107 193 M98 202 L113 210 M189 193 L209 184 M187 211 L202 203 M115 207 H185 M113 233 H187 M113 259 H187 M113 285 H187" fill="none" stroke="#f4e6cc" stroke-width="8"/>`,
+                jacket: `
+                    <path d="M150 163 L125 178 L141 203 L150 193 L159 203 L175 178 Z" fill="#f3d0b1"/>
+                    <path d="M150 193 V320 M131 202 L141 212 M169 202 L159 212" fill="none" stroke="#e6a756" stroke-width="4"/>`,
+                hoodie: `
+                    <path d="M123 166 Q150 185 177 166 L170 202 Q150 214 130 202 Z" fill="#68477b" stroke="#34251f" stroke-width="3"/>
+                    <path d="M130 266 Q150 255 170 266 L177 292 Q150 300 123 292 Z" fill="#704b84" stroke="#34251f" stroke-width="3"/>
+                    <path d="M142 205 V232 M158 205 V232" stroke="#f4e6cc" stroke-width="3"/>`,
+                sweater: `
+                    <path d="M113 207 H187 M113 222 H187 M113 287 H187 M113 302 H187" fill="none" stroke="#e6bd68" stroke-width="7"/>
+                    <path d="M139 176 Q150 186 161 176" fill="none" stroke="#d7e2bb" stroke-width="5"/>`
+            };
+            return `
+                <path d="M100 199 Q92 201 90 211 L76 252 Q71 263 78 268 Q85 272 90 262 L109 222 L120 205 Z
+                         M200 199 Q208 201 210 211 L224 252 Q229 263 222 268 Q215 272 210 262 L191 222 L180 205 Z"
+                      fill="${skin}" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M78 256 Q70 260 71 269 L69 277 Q69 282 73 282 Q76 282 77 277 L79 284 Q81 288 84 285 L85 278 Q88 282 91 279 L94 270 Q95 264 90 260 Z
+                         M222 256 Q230 260 229 269 L231 277 Q231 282 227 282 Q224 282 223 277 L221 284 Q219 288 216 285 L215 278 Q212 282 209 279 L206 270 Q205 264 210 260 Z"
+                      fill="${skin}" stroke="#34251f" stroke-width="3" stroke-linejoin="round"/>
+                ${shape} fill="${torso.color}" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M102 179 L88 185 L96 199 M198 179 L212 185 L204 199" fill="none" stroke="#34251f" stroke-width="4" stroke-linecap="round"/>
+                ${details[torso.style]}`;
+        }
+
+        function renderLegs(leg) {
+            if (leg.style === "shorts") {
+                return `
+                    <path d="M115 304 H185 L181 363 L151 368 L149 342 L145 368 L115 363 Z" fill="${leg.color}" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M126 365 L122 431 H147 L150 365 M155 365 L158 431 H184 L174 365" fill="#f1c49d" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M119 430 Q134 424 151 432 L149 449 H111 Q108 438 119 430 M158 430 Q174 424 188 432 L197 449 H159 Z" fill="#f3eee4" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>`;
+            }
+
+            if (leg.style === "skirt") {
+                return `
+                    <path d="M116 304 H184 L198 371 H102 Z" fill="${leg.color}" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M111 353 H189" stroke="#f4c8d7" stroke-width="5"/>
+                    <path d="M119 370 L116 431 H145 L150 370 M155 370 L160 431 H188 L181 370" fill="#f3d0b1" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M113 430 Q131 424 148 432 L146 449 H107 Q105 438 113 430 M161 430 Q177 424 191 432 L199 449 H160 Z" fill="#d9b786" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>`;
+            }
+
+            const pantShape = leg.style === "wide"
+                ? `<path d="M113 304 H187 L194 431 H157 L149 365 L139 431 H102 Z"`
+                : `<path d="M116 304 H184 L178 366 L190 431 H157 L149 364 L141 431 H108 L120 366 Z"`;
+            const pattern = leg.style === "stripes"
+                ? `<path d="M119 335 H181 M117 359 H179 M115 383 H181 M112 407 H185" stroke="#f2d89e" stroke-width="7"/>`
+                : leg.style === "jeans"
+                    ? `<path d="M150 310 V359 M119 365 H141 M158 365 H180" fill="none" stroke="#91acd0" stroke-width="3"/>`
+                    : `<path d="M121 320 H179 M115 352 H183" fill="none" stroke="#e8bd68" stroke-width="4"/>`;
+
+            return `
+                ${pantShape} fill="${leg.color}" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>
+                ${pattern}
+                <path d="M111 430 Q129 424 147 432 L146 449 H107 Q105 438 111 430 M160 430 Q177 424 191 432 L199 449 H160 Z" fill="#f3eee4" stroke="#34251f" stroke-width="4" stroke-linejoin="round"/>`;
+        }
+
+        const partDefinitions = {
+            head: { choices: heads, slot: "head-slot", label: "head-name", render: renderHead },
+            torso: { choices: torsos, slot: "torso-slot", label: "torso-name", render: renderTorso },
+            legs: { choices: legs, slot: "legs-slot", label: "legs-name", render: renderLegs }
+        };
+
+        function updateCharacter() {
+            const skin = heads[selections.head].skin;
+
+            for (const [part, definition] of Object.entries(partDefinitions)) {
+                const choice = definition.choices[selections[part]];
+                document.getElementById(definition.slot).innerHTML = definition.render(choice, skin);
+                document.getElementById(definition.label).textContent =
+                    `${choice.name} (${selections[part] + 1} of ${definition.choices.length})`;
+            }
+
+            const description = Object.entries(partDefinitions)
+                .map(([part, definition]) => definition.choices[selections[part]].name)
+                .join(", ");
+            document.getElementById("outfit-description").textContent = `Current character: ${description}`;
+        }
+
+        document.querySelectorAll(".part-control").forEach((control) => {
+            control.querySelectorAll("button").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const part = control.dataset.part;
+                    const count = partDefinitions[part].choices.length;
+                    selections[part] = (selections[part] + Number(button.dataset.direction) + count) % count;
+                    updateCharacter();
+                });
+            });
+        });
+
+        updateCharacter();
+    </script>
+</body>
+</html>

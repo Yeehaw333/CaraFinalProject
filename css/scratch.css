@@ -1,0 +1,79 @@
+
+.background{
+    background-color: rgb(128, 80, 69)
+}
+
+.header{
+    font-family: garamond, serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
+header{
+    background-color: darkslateblue;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center; /* centers the items horizontally */
+  gap: 20px;        /* space between items */
+  list-style: none; /* removes bullets */
+  text-align: center; /* centers the items horizontally */
+  font-size: 25px; /* sets font size */
+  border-bottom: 2px solid black;
+  padding-bottom: 10px; /* adds a bottom border */
+}
+
+.nav-item:link{
+
+    text-decoration: none; /* removes underline */
+    color: white;          /* text color */
+    font-size: 25px; /* sets font size */
+}
+
+.nav-item:visited {
+  text-decoration: none; /* removes underline */
+  color: rgb(238, 148, 232);          /* text color */
+}
+
+.p {
+    font-family: garamond, serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 30px;
+    color: white;
+}
+
+.ul {
+    font-family: garamond, serif;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 30px;
+    color: white;
+}
+
+.alist a:link,
+.alist a:visited {
+  text-decoration: underline; /* adds underline */
+  color: white;          /* text color */
+  font-size: 17px; /* sets font size */
+}
+
+h2 {
+    font-family: garamond, serif;
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+    color: rgb(238, 148, 232);
+}
+
+.photosection{
+    text-align: center;
+    padding-bottom: 20px;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+}
